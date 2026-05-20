@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Gambit — newsletter semanal de ajedrez para jugadores de 1200 a 2200 ELO. Partidas, aperturas, grandes maestros y cultura del ajedrez moderno, cada domingo.">
+  <title>The Gambit — Newsletter de Ajedrez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <div id="scroll-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <div id="canvas-container" aria-hidden="true">
+    <canvas id="chess-canvas"></canvas>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="site-wrapper">
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="The Gambit — inicio">
+          <span class="nav-logo-mark" aria-hidden="true">♞</span>
+          <span class="nav-logo-name">The Gambit</span>
+        </a>
+        <ul class="nav-links" role="list">
+          <li><a href="#temas">Temas</a></li>
+          <li><a href="#archivo">Archivo</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a href="#hero-form" class="btn-nav" aria-label="Suscribirse a la newsletter">Suscribirse</a>
+      </div>
+    </nav>
+
+    <section class="section-hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-badge" aria-label="Issue número 184, publicada hoy">Issue #184 · Publicada hoy</div>
+      <h1 class="hero-title" id="hero-title">
+        El ajedrez explicado por<br>
+        quienes <em>realmente</em> lo juegan
+      </h1>
+      <p class="hero-lead">
+        Una newsletter semanal para jugadores de 1200 a 2200 ELO. Partidas comentadas, aperturas con líneas reales, historia de los grandes maestros y la cultura que rodea al juego más profundo del mundo.
+      </p>
+      <div class="hero-form-wrap" id="hero-form">
+        <form class="form-inline subscribe-form" aria-label="Formulario de suscripción">
+          <label for="email-hero" class="sr-only">Tu dirección de correo electrónico</label>
+          <input
+            type="email"
+            id="email-hero"
+            name="email"
+            placeholder="tu@correo.com"
+            autocomplete="email"
+            required
+            aria-required="true"
+          >
+          <button type="submit" class="btn-primary">Suscribirse gratis</button>
+        </form>
+        <p class="form-meta">Gratis para siempre &middot; Sin spam &middot; Cancela cuando quieras</p>
+      </div>
+      <div class="hero-stats" aria-label="Estadísticas de la newsletter">
+        <div class="stat-item">
+          <span class="stat-value">28.400+</span>
+          <span class="stat-label">suscriptores</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">184</span>
+          <span class="stat-label">issues publicadas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">4,9/5</span>
+          <span class="stat-label">valoración media</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">4 años</span>
+          <span class="stat-label">sin falta un domingo</span>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Explorar</span>
+        <div class="scroll-hint-arrow"></div>
+      </div>
+    </section>
+
+    <section class="section-topics" id="temas" aria-labelledby="topics-title">
+      <div class="container">
+        <span class="section-label reveal">Lo que cubrimos</span>
+        <h2 class="section-title reveal reveal-delay-1" id="topics-title">
+          Seis ejes editoriales,<br><em>un solo objetivo</em>
+        </h2>
+        <div class="topics-grid">
+          <article class="topic-card reveal reveal-delay-1" aria-labelledby="topic-1-title">
+            <span class="topic-card-icon" aria-hidden="true">♕</span>
+            <h3 class="topic-card-title" id="topic-1-title">Partidas maestras</h3>
+            <p class="topic-card-desc">Analizamos una partida histórica o reciente movimiento a movimiento, con diagramas y variantes clave explicadas en texto.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Dama, tiempo de lectura: 8 minutos">Dama · 8 min</div>
+          </article>
+          <article class="topic-card reveal reveal-delay-2" aria-labelledby="topic-2-title">
+            <span class="topic-card-icon" aria-hidden="true">♘</span>
+            <h3 class="topic-card-title" id="topic-2-title">Teoría de aperturas</h3>
+            <p class="topic-card-desc">Una apertura por semana: idea central, líneas principales, trampas habituales y qué jugadores la dominan mejor a distintos ELOs.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Caballo, tiempo de lectura: 6 minutos">Caballo · 6 min</div>
+          </article>
+          <article class="topic-card reveal reveal-delay-3" aria-labelledby="topic-3-title">
+            <span class="topic-card-icon" aria-hidden="true">♗</span>
+            <h3 class="topic-card-title" id="topic-3-title">Estructuras de peones</h3>
+            <p class="topic-card-desc">La gramática invisible del ajedrez. Cada número explora una estructura: cómo surge, qué planes genera y cómo neutralizarla.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Alfil, tiempo de lectura: 5 minutos">Alfil · 5 min</div>
+          </article>
+          <article class="topic-card reveal reveal-delay-1" aria-labelledby="topic-4-title">
+            <span class="topic-card-icon" aria-hidden="true">♖</span>
+            <h3 class="topic-card-title" id="topic-4-title">Finales que importan</h3>
+            <p class="topic-card-desc">El terreno donde más partidas se pierden innecesariamente. Estudiamos los finales que más aparecen entre 1200 y 2200 de forma directa y sin rodeos.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Torre, tiempo de lectura: 7 minutos">Torre · 7 min</div>
+          </article>
+          <article class="topic-card reveal reveal-delay-2" aria-labelledby="topic-5-title">
+            <span class="topic-card-icon" aria-hidden="true">♙</span>
+            <h3 class="topic-card-title" id="topic-5-title">Táctica de la semana</h3>
+            <p class="topic-card-desc">Un problema táctico con su solución comentada. No vale dar el resultado sin la explicación de por qué las demás líneas fallan.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Peón, tiempo de lectura: 4 minutos">Peón · 4 min</div>
+          </article>
+          <article class="topic-card reveal reveal-delay-3" aria-labelledby="topic-6-title">
+            <span class="topic-card-icon" aria-hidden="true">♔</span>
+            <h3 class="topic-card-title" id="topic-6-title">Cultura del tablero</h3>
+            <p class="topic-card-desc">Libros, torneos, anécdotas de grandes maestros y todo lo que rodea al ajedrez más allá del análisis. El contexto que hace que el juego importe.</p>
+            <div class="topic-card-meta" aria-label="Tipo de pieza: Rey, tiempo de lectura: 4 minutos">Rey · 4 min</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-split" aria-labelledby="depth-title">
+      <div class="split-grid">
+        <div class="split-text">
+          <span class="section-label reveal">Análisis de verdad</span>
+          <h2 class="section-title reveal reveal-delay-1" id="depth-title">
+            Sin variantes truncadas,<br>sin <em>análisis superficial</em>
+          </h2>
+          <p class="section-lead reveal reveal-delay-2">
+            Cada partida que cubrimos se analiza desde el primer movimiento hasta el final, con las líneas que importan y la explicación de por qué el jugador eligió ese camino. No escribimos para motores de búsqueda. Escribimos para jugadores que quieren entender.
+          </p>
+          <p class="section-lead reveal reveal-delay-3 mt-1">
+            Todos los colaboradores de The Gambit tienen ELO verificado superior a 2200. Lo que lees lo ha escrito alguien que ha jugado ese tipo de posición muchas veces.
+          </p>
+        </div>
+        <div class="split-visual reveal reveal-delay-2">
+          <div class="split-piece-display" aria-hidden="true">
+            <span class="split-piece-char">♛</span>
+            <div class="split-piece-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-archive" id="archivo" aria-labelledby="archive-title">
+      <div class="container">
+        <span class="section-label reveal">Números recientes</span>
+        <h2 class="section-title reveal reveal-delay-1" id="archive-title">
+          Lo que ya han leído<br>tus <em>28.400 compañeros</em>
+        </h2>
+        <div class="archive-list" role="list">
+          <article class="issue-item reveal" role="listitem" aria-labelledby="issue-184-title">
+            <div class="issue-number" aria-label="Issue número 184">#184</div>
+            <div>
+              <h3 class="issue-title" id="issue-184-title">La Defensa Nimzo-Indiana y el arte de bloquear</h3>
+              <p class="issue-preview">Botvinnik decía que el alfil de g7 es el alma de la Grünfeld. Nimzovich tenía otra opinión sobre los alfiles negros. Esta semana analizamos por qué bloquear el peón d4 cambió la teoría moderna de aperturas.</p>
+              <span class="issue-tag">Aperturas</span>
+            </div>
+            <time class="issue-date" datetime="2026-05-18">18 may 2026</time>
+          </article>
+          <article class="issue-item reveal reveal-delay-1" role="listitem" aria-labelledby="issue-183-title">
+            <div class="issue-number" aria-label="Issue número 183">#183</div>
+            <div>
+              <h3 class="issue-title" id="issue-183-title">Kasparov vs. Deep Blue: lo que los libros no cuentan</h3>
+              <p class="issue-preview">El 11 de mayo de 1997 fue el día que el mundo del ajedrez cambió para siempre. Pero la historia real es más compleja, y más humana, de lo que la prensa cubrió en su momento.</p>
+              <span class="issue-tag">Historia</span>
+            </div>
+            <time class="issue-date" datetime="2026-05-11">11 may 2026</time>
+          </article>
+          <article class="issue-item reveal reveal-delay-2" role="listitem" aria-labelledby="issue-182-title">
+            <div class="issue-number" aria-label="Issue número 182">#182</div>
+            <div>
+              <h3 class="issue-title" id="issue-182-title">El final de torres con peones en un ala: guía práctica</h3>
+              <p class="issue-preview">Rook endings son la pesadilla de los jugadores de club. Esta semana diseccionamos la posición de Lucena, la de Philidor, y tres posiciones tipo que debes conocer antes de tablas o ganar.</p>
+              <span class="issue-tag">Finales</span>
+            </div>
+            <time class="issue-date" datetime="2026-05-04">4 may 2026</time>
+          </article>
+          <article class="issue-item reveal reveal-delay-3" role="listitem" aria-labelledby="issue-181-title">
+            <div class="issue-number" aria-label="Issue número 181">#181</div>
+            <div>
+              <h3 class="issue-title" id="issue-181-title">Táctica avanzada: la atracción y el desvío en el mismo golpe</h3>
+              <p class="issue-preview">Hay combinaciones que funcionan porque ejecutan dos motivos tácticos simultáneamente. Recogemos doce posiciones de torneo donde un solo movimiento hace dos trabajos.</p>
+              <span class="issue-tag">Táctica</span>
+            </div>
+            <time class="issue-date" datetime="2026-04-27">27 abr 2026</time>
+          </article>
+          <article class="issue-item reveal reveal-delay-4" role="listitem" aria-labelledby="issue-180-title">
+            <div class="issue-number" aria-label="Issue número 180">#180</div>
+            <div>
+              <h3 class="issue-title" id="issue-180-title">Magnus Carlsen y el ajedrez como deporte profesional</h3>
+              <p class="issue-preview">Carlsen retó el modelo clásico del circuito de torneo. Analizamos qué significa su transición hacia el formato rapid y blitz para el futuro económico de los profesionales.</p>
+              <span class="issue-tag">Cultura</span>
+            </div>
+            <time class="issue-date" datetime="2026-04-20">20 abr 2026</time>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-split" aria-labelledby="tactics-title">
+      <div class="split-grid reverse">
+        <div class="split-text">
+          <span class="section-label reveal">Táctica semanal</span>
+          <h2 class="section-title reveal reveal-delay-1" id="tactics-title">
+            Un problema.<br>Una <em>solución completa</em>.
+          </h2>
+          <p class="section-lead reveal reveal-delay-2">
+            No publicamos el primer movimiento ganador y ya. Explicamos por qué todas las defensas fallan, qué cálculo necesita el jugador y qué patrón táctico estás entrenando sin saberlo.
+          </p>
+          <p class="section-lead reveal reveal-delay-3 mt-1">
+            Cada táctica viene de una partida real de torneo entre jugadores de ELO similar al tuyo. No son puzzles inventados: alguien perdió —o ganó— exactamente ahí.
+          </p>
+        </div>
+        <div class="split-visual reveal reveal-delay-2">
+          <div class="split-piece-display" aria-hidden="true">
+            <span class="split-piece-char">♞</span>
+            <div class="split-piece-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lead-magnet" aria-labelledby="lead-magnet-title">
+      <div class="container">
+        <div class="lead-magnet-card reveal">
+          <div class="book-3d" aria-hidden="true">
+            <div class="book-inner">
+              <div class="book-spine"></div>
+              <div class="book-face">
+                <span class="book-icon">♙</span>
+                <p class="book-title-text">20 Aperturas<br>Esenciales</p>
+                <p class="book-subtitle-text">The Gambit · Guía gratuita</p>
+              </div>
+            </div>
+          </div>
+          <div class="lead-magnet-content">
+            <span class="section-label">Descarga gratuita</span>
+            <h2 class="section-title" id="lead-magnet-title">
+              Las <em>20 aperturas</em> que todo jugador entre 1200 y 2200 debe conocer
+            </h2>
+            <ul class="lead-magnet-features" role="list">
+              <li>Idea central y estructura de peones de cada apertura</li>
+              <li>Las trampas más comunes que tus rivales cometen</li>
+              <li>Qué piezas se activan primero y por qué</li>
+              <li>Recursos defensivos cuando el oponente se sale de línea</li>
+            </ul>
+            <form class="subscribe-form" id="lead-magnet-form" aria-label="Formulario de descarga de guía">
+              <div class="form-inline">
+                <label for="email-lead" class="sr-only">Tu dirección de correo electrónico</label>
+                <input
+                  type="email"
+                  id="email-lead"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                >
+                <button type="submit" class="btn-primary">Descargar gratis</button>
+              </div>
+              <p class="form-meta">Sin suscripción obligatoria · Recibirás un PDF por email</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-split" aria-labelledby="community-title">
+      <div class="split-grid">
+        <div class="split-text">
+          <span class="section-label reveal">La comunidad</span>
+          <h2 class="section-title reveal reveal-delay-1" id="community-title">
+            Más de 28.000 jugadores<br>que <em>leen en serio</em>
+          </h2>
+          <p class="section-lead reveal reveal-delay-2">
+            The Gambit la leen jugadores de club, preparadores de jóvenes promesas, árbitros internacionales y simplemente personas que quieren entender mejor el juego. El común denominador no es el ELO: es querer ir más allá de la superficie.
+          </p>
+        </div>
+        <div class="split-visual reveal reveal-delay-2">
+          <div class="testimonial-highlight">
+            <span class="testimonial-quote-char" aria-hidden="true">&ldquo;</span>
+            <blockquote class="testimonial-text">
+              Llevo tres años leyendo The Gambit cada domingo y es la única newsletter de la que no me he dado de baja. El análisis de la Defensa Francesa del número 167 me ayudó a ganar un torneo local dos semanas después.
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-label="Iniciales de Daniel R.">DR</div>
+              <div>
+                <p class="testimonial-name">Daniel R.</p>
+                <p class="testimonial-elo">ELO FIDE · 1847</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <span class="section-label reveal">Lo que dicen</span>
+        <h2 class="section-title reveal reveal-delay-1" id="testimonials-title">
+          Jugadores reales,<br><em>opiniones honestas</em>
+        </h2>
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal reveal-delay-1" aria-labelledby="test-1-author">
+            <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+            <blockquote class="testimonial-text">
+              &ldquo;La sección de estructuras de peones cambió cómo entiendo el mediojuego. Antes improvisaba; ahora sé qué plan buscar según cómo quedó el centro.&rdquo;
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-label="Iniciales de M. García">MG</div>
+              <div>
+                <p class="testimonial-name" id="test-1-author">Marina García</p>
+                <p class="testimonial-elo">ELO FIDE · 1612 · Madrid</p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal reveal-delay-2" aria-labelledby="test-2-author">
+            <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+            <blockquote class="testimonial-text">
+              &ldquo;Preparador de un equipo juvenil. The Gambit me ahorra horas de trabajo: la explicación de las ideas detrás de cada apertura es exactamente lo que necesitan mis chicos.&rdquo;
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-label="Iniciales de A. Fernández">AF</div>
+              <div>
+                <p class="testimonial-name" id="test-2-author">Andrés Fernández</p>
+                <p class="testimonial-elo">ELO FIDE · 2134 · Sevilla</p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal reveal-delay-3" aria-labelledby="test-3-author">
+            <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+            <blockquote class="testimonial-text">
+              &ldquo;Empecé con 1340 de ELO hace dos años. Hoy estoy en 1680. No digo que sea solo por The Gambit, pero sí que es la parte de mi preparación que más disfruto.&rdquo;
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-label="Iniciales de L. Morales">LM</div>
+              <div>
+                <p class="testimonial-name" id="test-3-author">Luis Morales</p>
+                <p class="testimonial-elo">ELO Lichess · 1682 · Buenos Aires</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pricing" id="precios" aria-labelledby="pricing-title">
+      <div class="container">
+        <span class="section-label reveal">Planes</span>
+        <h2 class="section-title reveal reveal-delay-1" id="pricing-title">
+          Empieza gratis.<br>Profundiza cuando <em>estés listo</em>.
+        </h2>
+        <div class="pricing-grid">
+          <div class="pricing-card reveal reveal-delay-1" aria-labelledby="plan-free-title">
+            <p class="pricing-plan-name">Apertura</p>
+            <div class="pricing-price" id="plan-free-title">
+              Gratis <span>/ siempre</span>
+            </div>
+            <p class="pricing-desc">La newsletter completa, cada domingo, sin coste. Sin trucos, sin versión recortada del contenido editorial.</p>
+            <hr class="pricing-divider">
+            <ul class="pricing-features" role="list">
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Newsletter semanal completa
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Acceso al archivo completo
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Táctica de la semana con solución
+              </li>
+              <li class="pricing-feature disabled">
+                <span class="pricing-feature-none" aria-hidden="true">—</span>
+                Análisis en profundidad (6 por mes)
+              </li>
+              <li class="pricing-feature disabled">
+                <span class="pricing-feature-none" aria-hidden="true">—</span>
+                Partidas anotadas descargables
+              </li>
+              <li class="pricing-feature disabled">
+                <span class="pricing-feature-none" aria-hidden="true">—</span>
+                Acceso a la comunidad privada
+              </li>
+            </ul>
+            <a href="#hero-form" class="btn-secondary btn-block">Empezar gratis</a>
+          </div>
+          <div class="pricing-card pricing-card--featured reveal reveal-delay-2" aria-labelledby="plan-pro-title">
+            <div class="pricing-badge">Más popular</div>
+            <p class="pricing-plan-name">Gran Maestro</p>
+            <div class="pricing-price" id="plan-pro-title">
+              9€ <span>/ mes</span>
+            </div>
+            <p class="pricing-desc">Para jugadores que quieren ir más lejos. Análisis extendidos, partidas anotadas y una comunidad donde se debate de verdad.</p>
+            <hr class="pricing-divider">
+            <ul class="pricing-features" role="list">
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Todo lo del plan Apertura
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Análisis en profundidad (6 por mes)
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Partidas anotadas descargables en PGN
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Acceso a la comunidad privada
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Repertorio mensual de aperturas
+              </li>
+              <li class="pricing-feature">
+                <span class="pricing-feature-check" aria-hidden="true">♙</span>
+                Preguntas directas al equipo editorial
+              </li>
+            </ul>
+            <button type="button" class="btn-primary btn-full-width" id="btn-subscribe-pro">Suscribirse — 9€/mes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="container--narrow">
+        <span class="section-label reveal">Preguntas frecuentes</span>
+        <h2 class="section-title reveal reveal-delay-1" id="faq-title">
+          Lo que nos preguntan<br>antes de <em>suscribirse</em>
+        </h2>
+        <div class="faq-list reveal reveal-delay-2">
+          <div class="faq-item">
+            <button class="faq-question" aria-controls="faq-answer-1">
+              ¿Para qué nivel de ELO está pensada la newsletter?
+              <span class="faq-question-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-1" role="region">
+              <p class="faq-answer-inner">
+                Nuestro rango objetivo es 1200–2200, que en la práctica cubre la mayor parte de jugadores activos con partidas clasificatorias. El contenido está escrito para alguien que ya conoce las reglas, sabe lo que es un clavado o una desviación, y quiere entender el juego más allá de las tácticas simples. Si estás por debajo de 1200, seguirás aprendiendo, aunque quizás algunos análisis requieran releerlos. Si superas los 2200, lo que encontrarás es perspectiva y cultura, no teoría que no conozcas.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-controls="faq-answer-2">
+              ¿Con qué frecuencia se publica?
+              <span class="faq-question-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-2" role="region">
+              <p class="faq-answer-inner">
+                Cada domingo, sin excepción. Llevamos cuatro años y 184 números publicados sin saltarnos una semana. El domingo es el día que muchos jugadores repasan su semana de ajedrez, y queremos estar ahí. Los suscriptores del plan Gran Maestro también reciben acceso a los análisis extendidos, que llegan a lo largo de la semana.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-controls="faq-answer-3">
+              ¿Qué diferencia al plan Gran Maestro del gratuito?
+              <span class="faq-question-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-3" role="region">
+              <p class="faq-answer-inner">
+                El plan gratuito da acceso a la newsletter semanal completa y al archivo, sin límites. El plan Gran Maestro añade seis análisis extendidos al mes (partidas comentadas con más variantes y contexto), las partidas en formato PGN para importar a cualquier software, acceso a una comunidad privada donde los colaboradores participan activamente, y la posibilidad de enviar preguntas directamente al equipo editorial.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-controls="faq-answer-4">
+              ¿Quiénes escriben The Gambit?
+              <span class="faq-question-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-4" role="region">
+              <p class="faq-answer-inner">
+                El equipo editorial está formado por jugadores titulados, todos con ELO FIDE superior a 2200. El director editorial fue Maestro FIDE durante diez años antes de dedicarse a la escritura de ajedrez. Contamos también con colaboradores esporádicos de habla hispana, entre ellos un Gran Maestro Internacional que escribe la columna trimestral de cultura.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-controls="faq-answer-5">
+              ¿Puedo cancelar cuando quiera?
+              <span class="faq-question-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-answer-5" role="region">
+              <p class="faq-answer-inner">
+                Sí. Los suscriptores del plan gratuito pueden darse de baja con un clic desde cualquier email. Los del plan Gran Maestro pueden cancelar el pago en cualquier momento desde su panel de usuario, sin penalizaciones ni períodos de permanencia. Si cancelas a mitad de mes, conservas el acceso hasta el final del período facturado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-cta-final" aria-labelledby="cta-final-title">
+      <div class="container text-center">
+        <span class="section-label reveal">¿Empezamos?</span>
+        <h2 class="cta-final-title reveal reveal-delay-1" id="cta-final-title">
+          El ajedrez tiene más que decirte.<br>
+          <em>The Gambit</em> te lo cuenta cada domingo.
+        </h2>
+        <p class="cta-final-lead reveal reveal-delay-2">
+          Sin compromisos. Sin versiones recortadas. La newsletter completa, gratis, desde el primer número.
+        </p>
+        <div class="hero-form-wrap reveal reveal-delay-3">
+          <form class="form-inline subscribe-form justify-center" aria-label="Formulario de suscripción final">
+            <label for="email-final" class="sr-only">Tu dirección de correo electrónico</label>
+            <input
+              type="email"
+              id="email-final"
+              name="email"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+            >
+            <button type="submit" class="btn-primary">Suscribirse gratis</button>
+          </form>
+          <p class="form-meta text-center mt-075">Gratis para siempre &middot; Sin spam &middot; Cancela cuando quieras</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" aria-label="Pie de página">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-wrap">
+            <span class="footer-logo-mark" aria-hidden="true">♞</span>
+            <span class="footer-logo-name">The Gambit</span>
+          </div>
+          <p class="footer-brand-desc">
+            Newsletter semanal de ajedrez para jugadores que quieren entender el juego más allá de los puzzles. Publicada cada domingo desde 2022.
+          </p>
+          <nav class="footer-social" aria-label="Redes sociales">
+            <a href="#" aria-label="Twitter / X de The Gambit">𝕏</a>
+            <a href="#" aria-label="Instagram de The Gambit">♟</a>
+            <a href="#" aria-label="YouTube de The Gambit">▶</a>
+          </nav>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Producto</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#temas">Temas que cubrimos</a></li>
+            <li><a href="#archivo">Archivo de issues</a></li>
+            <li><a href="#precios">Planes y precios</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Compañía</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Sobre el equipo</a></li>
+            <li><a href="#">Colabora con nosotros</a></li>
+            <li><a href="#">Patrocinios</a></li>
+            <li><a href="#">Prensa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Términos de uso</a></li>
+            <li><a href="#">Gestionar suscripción</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 The Gambit · Todos los derechos reservados</p>
+        <span class="footer-piece" aria-hidden="true">♞</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast" role="alert" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">♙</span>
+    <div>
+      <p class="toast-title"></p>
+      <p class="toast-body"></p>
+    </div>
+    <button class="toast-close" aria-label="Cerrar notificación">✕</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/forms.js" defer></script>
+
+</body>
+</html>
